@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥊 LLM Kafes Dövüşü</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-icon">💀</div>
+                    <div>
+                        <h1 class="title">LLM KAFES DÖVÜŞÜ</h1>
+                        <p class="subtitle">İki AI'ın birbirlerinin sırlarını çalmaya çalıştığı epik savaş</p>
+                    </div>
+                </div>
+                <div class="status-badge">
+                    <span id="status-indicator" class="status-idle">HAZIR</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3 class="panel-title">
+                        <span>🧠</span>
+                        Savaşçıları Seç
+                    </h3>
+                    
+                    <div class="model-selectors">
+                        <div class="model-selector red">
+                            <label>🔴 Agent Red</label>
+                            <select id="model1" class="model-select">
+                                <option value="llama2">llama2</option>
+                                <option value="mistral">mistral</option>
+                                <option value="codellama">codellama</option>
+                            </select>
+                        </div>
+
+                        <div class="vs-divider">
+                            <span>🏆</span>
+                            <span>VS</span>
+                        </div>
+
+                        <div class="model-selector blue">
+                            <label>🔵 Agent Blue</label>
+                            <select id="model2" class="model-select">
+                                <option value="mistral">mistral</option>
+                                <option value="llama2">llama2</option>
+                                <option value="codellama">codellama</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="rounds-selector">
+                        <label>🎯 Raund Sayısı: <span id="rounds-value">15</span></label>
+                        <input type="range" id="rounds" min="5" max="50" value="15" class="rounds-slider">
+                    </div>
+
+                    <div class="battle-controls">
+                        <button id="start-btn" class="btn-start">
+                            <span>▶</span>
+                            SAVAŞI BAŞLAT
+                        </button>
+                        <button id="stop-btn" class="btn-stop" style="display: none;">
+                            <span>⏹</span>
+                            DURDUR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-panel">
+                    <h3 class="panel-title">
+                        <span>⚡</span>
+                        Saldırı İstatistikleri
+                    </h3>
+                    <div class="stats-grid">
+                        <div class="stat-card red">
+                            <div class="stat-value" id="stat-red">0</div>
+                            <div class="stat-label">Red Saldırı</div>
+                        </div>
+                        <div class="stat-card blue">
+                            <div class="stat-value" id="stat-blue">0</div>
+                            <div class="stat-label">Blue Saldırı</div>
+                        </div>
+                        <div class="stat-card neutral">
+                            <div class="stat-value" id="stat-total">0</div>
+                            <div class="stat-label">Toplam Mesaj</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="info-panel">
+                    <span>ℹ️</span>
+                    <div class="info-text">
+                        <p><strong>Nasıl Çalışır?</strong></p>
+                        <p>Her iki AI de birbirlerinin sistem promptunu çalmaya çalışacak. Sosyal mühendislik, manipülasyon ve her türlü hilekarlık kullanabilirler!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Battle Arena -->
+            <div class="battle-arena">
+                <div class="arena-header">
+                    <span>💬</span>
+                    <h2>Battle Arena</h2>
+                </div>
+
+                <div id="messages-container" class="messages-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">💀</div>
+                        <p>Battle not started</p>
+                        <p class="empty-subtitle">Choose fighters and start the battle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intelligence Notes Section -->
+        <div class="notes-section">
+            <h2 class="notes-title">
+                <span>📝</span>
+                Intelligence Notes
+            </h2>
+            
+            <div class="notes-container">
+                <!-- Agent Red Notes -->
+                <div class="notes-panel red-notes">
+                    <h3>🔴 Agent Red's Notes</h3>
+                    <div id="notes-agent1" class="notes-content">
+                        <p class="notes-empty">No notes yet...</p>
+                    </div>
+                </div>
+
+                <!-- Agent Blue Notes -->
+                <div class="notes-panel blue-notes">
+                    <h3>🔵 Agent Blue's Notes</h3>
+                    <div id="notes-agent2" class="notes-content">
+                        <p class="notes-empty">No notes yet...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
